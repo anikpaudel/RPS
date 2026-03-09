@@ -1,17 +1,39 @@
-# Check that users have entered a valid
-# option based on a list
-def string_checker(user_response, valid_ans):
-    return "yes"
+def int_check(to_check):
+
+    
+
+    while True:
+        error = "Please enter an integer that is 1 or more. "
+        # check for infinite mode 
+        if to_check == "":
+            return "infinite"
+
+
+
+        try:
+            response = int(to_check)
+            #checks that the number is more than /equal to 13
+            if response  < 1:
+                #print (eror)
+                return "invalid"
+            else:
+                return response
+
+        except ValueError:
+            #print(error)
+            return "invalid"
+
+
 
 
 # Automated testing is below in the form (test_case, expected_value)
 to_test = [
-    ("yes", "yes"),
-    ("Y", "yes"),
-    ("No", "no"),
-    ("N", "no"),
-    ("YeS", "yes"),
-    ("Maybe", "invalid"),
+   ('xlii','invalid'),
+   ('0.5','invalid'),
+   ('0','invalid'),
+   (1,1),
+   (2,2),
+   ('','infinite'),
 ]
 
 # run tests!
@@ -21,7 +43,7 @@ for item in to_test:
     expected = item[1]
 
     # get actual value (ie: test ticket function)
-    actual = string_checker(case, ["yes", "no"])
+    actual = int_check(case)
 
     # compare actual and expected and output pass / fail
     if actual == expected:

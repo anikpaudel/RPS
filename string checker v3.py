@@ -1,6 +1,6 @@
 # Check that users have entered a valid 
 # option based on a list
-def string_checker(question, valid_ans):
+def string_checker(question, valid_ans =("yes" , "no" )):
 
     eror = f"please enter a valid option from the following list : {valid_ans}"
     
@@ -31,10 +31,9 @@ def string_checker(question, valid_ans):
 
 
 
-yes_no = ["yes","no"]   
 rps_list = ["rock","paper","scissors","xxx"]
 
-want_instruction = string_checker("Do you want to see the instruction? : ",yes_no)
+want_instruction = string_checker("Do you want to see the instruction?  ")
 
 print("You chose: ", want_instruction)
 
