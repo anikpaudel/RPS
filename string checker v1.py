@@ -1,12 +1,13 @@
-def int_check(to_check):
-
-    
+def int_check(question):
 
     while True:
         error = "Please enter an integer that is 1 or more. "
-        # check for infinite mode 
-        if to_check == "":
-            return "infinite"
+        
+        to_check = input (question)
+            
+        #check for infinite mode
+        if to_check == "":   
+         return "infinite"
 
 
 
@@ -14,40 +15,29 @@ def int_check(to_check):
             response = int(to_check)
             #checks that the number is more than /equal to 13
             if response  < 1:
-                #print (eror)
-                return "invalid"
+                print (error)
             else:
                 return response
 
         except ValueError:
-            #print(error)
-            return "invalid"
+            print(error)
+            
+
+#Main routine starts here
+
+#intiliase game variables
+
+#instructions
+
+#ask user for number of rounds / infinite mode
+num_rounds = int_check("how many rounds would you like ? Push <enter> for infinite mode : ")
+
+#game loop starts here 
+
+#Game loop starts here 
+
+#game loop ends here 
+
+#game history / statistics area 
 
 
-
-
-# Automated testing is below in the form (test_case, expected_value)
-to_test = [
-   ('xlii','invalid'),
-   ('0.5','invalid'),
-   ('0','invalid'),
-   (1,1),
-   (2,2),
-   ('','infinite'),
-]
-
-# run tests!
-for item in to_test:
-    # retrieve test case and expected value
-    case = item[0]
-    expected = item[1]
-
-    # get actual value (ie: test ticket function)
-    actual = int_check(case)
-
-    # compare actual and expected and output pass / fail
-    if actual == expected:
-        print(f" ✅✅✅Passed! Case: {case}, expected: {expected}, received: {actual} ✅✅✅")
-    else:
-        print(f"❌❌❌ Failed! Case: {case}, expected: {expected}, received: {actual} ❌❌❌")
-        
